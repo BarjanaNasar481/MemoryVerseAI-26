@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile in MemoryVerse AI",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID or profile key" },
+        "name": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 100 },
+        "university": { "type": "string", "maxLength": 100 },
+        "major": { "type": "string", "maxLength": 100 },
+        "overallScore": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "name", "email"]
+    },
+    "DocumentItem": {
+      "title": "DocumentItem",
+      "description": "Verified document or project artifact",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "type": { "type": "string", "maxLength": 50 },
+        "source": { "type": "string", "maxLength": 100 },
+        "verificationStatus": { "type": "string", "maxLength": 50 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "title"]
+    }
+  },
+  "firestore": {
+    "/profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile documents"
+    },
+    "/profiles/{profileId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/DocumentItem" },
+      "description": "User documents subcollection"
+    }
+  }
+}

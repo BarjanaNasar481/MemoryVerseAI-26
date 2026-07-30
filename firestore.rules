@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidProfile(data) {
+      return data.name is string 
+        && data.name.size() <= 100
+        && data.email is string
+        && data.email.size() <= 100;
+    }
+
+    function isValidDocument(data) {
+      return data.title is string 
+        && data.title.size() <= 200;
+    }
+
+    // User Profiles Collection
+    match /profiles/{profileId} {
+      allow read: if isValidId(profileId);
+      allow create: if isValidId(profileId) && isValidProfile(incoming());
+      allow update: if isValidId(profileId) && isValidProfile(incoming());
+      allow delete: if isValidId(profileId);
+
+      // Subcollection Documents
+      match /documents/{docId} {
+        allow read: if isValidId(profileId) && isValidId(docId);
+        allow create: if isValidId(profileId) && isValidId(docId) && isValidDocument(incoming());
+        allow update: if isValidId(profileId) && isValidId(docId) && isValidDocument(incoming());
+        allow delete: if isValidId(profileId) && isValidId(docId);
+      }
+    }
+
+    // Connection test collection
+    match /test/{docId} {
+      allow read: if true;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "MemoryVerse AI",
+  "description": "The Intelligent Second Brain & Digital Identity Companion for Students",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
